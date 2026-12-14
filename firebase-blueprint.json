@@ -1,0 +1,198 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user profile and personal application preferences.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "email": { "type": "string", "maxLength": 160 },
+        "photoURL": { "type": "string", "maxLength": 512 },
+        "theme": { "type": "string", "enum": ["dark", "light"] },
+        "language": { "type": "string", "enum": ["uz", "ar", "en", "ru"] },
+        "arabicFontSize": { "type": "number" },
+        "city": { "type": "string", "maxLength": 100 },
+        "country": { "type": "string", "maxLength": 100 },
+        "calculationMethod": { "type": "number" },
+        "school": { "type": "number" },
+        "dailyZikrTarget": { "type": "number" },
+        "dailyQuranPagesGoal": { "type": "number" },
+        "notificationsEnabled": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "theme", "language", "createdAt", "updatedAt"]
+    },
+    "CustomCategory": {
+      "title": "CustomCategory",
+      "description": "User-created personal category for organizing Islamic content.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "maxLength": 80 },
+        "icon": { "type": "string", "maxLength": 40 },
+        "color": { "type": "string", "maxLength": 32 },
+        "description": { "type": "string", "maxLength": 300 },
+        "isFavorite": { "type": "boolean" },
+        "sortOrder": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "name", "icon", "color", "description", "isFavorite", "sortOrder", "createdAt", "updatedAt"]
+    },
+    "CategoryItem": {
+      "title": "CategoryItem",
+      "description": "Item assigned to a user-created category.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "categoryId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "itemType": { "type": "string", "enum": ["dua", "ayah", "surah", "hadith", "nasheed", "article", "book", "zikr"] },
+        "refId": { "type": "string", "maxLength": 160 },
+        "title": { "type": "string", "maxLength": 200 },
+        "subtitle": { "type": "string", "maxLength": 300 },
+        "arabicText": { "type": "string", "maxLength": 2000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "categoryId", "itemType", "refId", "title", "subtitle", "arabicText", "createdAt", "updatedAt"]
+    },
+    "BookmarkItem": {
+      "title": "BookmarkItem",
+      "description": "Saved favorite dua, ayah, surah, hadith, name, nasheed, article, or wallpaper.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "itemType": { "type": "string", "enum": ["dua", "ayah", "surah", "hadith", "name99", "nasheed", "article", "book", "wallpaper"] },
+        "refId": { "type": "string", "maxLength": 160 },
+        "title": { "type": "string", "maxLength": 200 },
+        "subtitle": { "type": "string", "maxLength": 300 },
+        "arabicText": { "type": "string", "maxLength": 2000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "itemType", "refId", "title", "subtitle", "arabicText", "createdAt"]
+    },
+    "AiChatThread": {
+      "title": "AiChatThread",
+      "description": "Shaydo AI conversation thread metadata.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "maxLength": 120 },
+        "mode": { "type": "string", "enum": ["islamic", "general"] },
+        "language": { "type": "string", "enum": ["uz", "ar", "en", "ru"] },
+        "messagesCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "title", "mode", "language", "messagesCount", "createdAt", "updatedAt"]
+    },
+    "AiChatMessage": {
+      "title": "AiChatMessage",
+      "description": "Single message inside a Shaydo AI chat thread.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "chatId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "role": { "type": "string", "enum": ["user", "model"] },
+        "text": { "type": "string", "maxLength": 12000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "chatId", "role", "text", "createdAt"]
+    },
+    "WorshipLog": {
+      "title": "WorshipLog",
+      "description": "Daily private worship log for a single calendar date.",
+      "type": "object",
+      "properties": {
+        "dateId": { "type": "string", "maxLength": 16, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "bomdod": { "type": "boolean" },
+        "peshin": { "type": "boolean" },
+        "asr": { "type": "boolean" },
+        "shom": { "type": "boolean" },
+        "xufton": { "type": "boolean" },
+        "tasbeehCount": { "type": "number" },
+        "quranPages": { "type": "number" },
+        "ramadanFasted": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["dateId", "userId", "bomdod", "peshin", "asr", "shom", "xufton", "tasbeehCount", "quranPages", "ramadanFasted", "createdAt", "updatedAt"]
+    },
+    "MemorizationProgress": {
+      "title": "MemorizationProgress",
+      "description": "User memorization progress for a Quran surah.",
+      "type": "object",
+      "properties": {
+        "surahId": { "type": "string", "maxLength": 16, "pattern": "^[0-9]{1,3}$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "memorizedCount": { "type": "number" },
+        "totalAyahs": { "type": "number" },
+        "nextRevisionDate": { "type": "string", "maxLength": 16 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["surahId", "userId", "memorizedCount", "totalAyahs", "nextRevisionDate", "createdAt", "updatedAt"]
+    },
+    "ActivityHistory": {
+      "title": "ActivityHistory",
+      "description": "Listening, reading, quiz, or tasbeeh history entry.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "kind": { "type": "string", "enum": ["listen", "read", "quiz", "tasbeeh"] },
+        "refId": { "type": "string", "maxLength": 160 },
+        "title": { "type": "string", "maxLength": 200 },
+        "meta": { "type": "string", "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "kind", "refId", "title", "meta", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "UserProfile" },
+      "description": "Private user profile and preferences document."
+    },
+    "/users/{userId}/categories/{categoryId}": {
+      "schema": { "$ref": "CustomCategory" },
+      "description": "User-created custom categories."
+    },
+    "/users/{userId}/categoryItems/{itemId}": {
+      "schema": { "$ref": "CategoryItem" },
+      "description": "Items assigned to user-created categories."
+    },
+    "/users/{userId}/bookmarks/{bookmarkId}": {
+      "schema": { "$ref": "BookmarkItem" },
+      "description": "User favorite bookmarks across all sections."
+    },
+    "/users/{userId}/chats/{chatId}": {
+      "schema": { "$ref": "AiChatThread" },
+      "description": "Shaydo AI conversation threads."
+    },
+    "/users/{userId}/chats/{chatId}/messages/{messageId}": {
+      "schema": { "$ref": "AiChatMessage" },
+      "description": "Ordered messages within a Shaydo AI chat thread."
+    },
+    "/users/{userId}/worshipLogs/{dateId}": {
+      "schema": { "$ref": "WorshipLog" },
+      "description": "Daily worship log documents keyed by YYYY-MM-DD."
+    },
+    "/users/{userId}/memorization/{surahId}": {
+      "schema": { "$ref": "MemorizationProgress" },
+      "description": "Per-surah Quran memorization progress."
+    },
+    "/users/{userId}/history/{entryId}": {
+      "schema": { "$ref": "ActivityHistory" },
+      "description": "User listening, reading, quiz, and tasbeeh history."
+    }
+  }
+}

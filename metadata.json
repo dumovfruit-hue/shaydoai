@@ -1,0 +1,6 @@
+{
+  "name": "SHAYDO ISLAM AI",
+  "description": "Your Intelligent Islamic Companion — Shaydo AI assistant, Complete 114-Surah Quran, 30-category Dua library, 99 Names of Allah, Hadith, Namoz learning, Prayer Times, Qibla compass, Digital Tasbeeh, and Personal Islamic Workspace.",
+  "requestFramePermissions": ["microphone", "geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
